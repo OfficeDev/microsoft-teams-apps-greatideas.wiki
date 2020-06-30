@@ -1,5 +1,3 @@
-# Solution overview
-
 Great Ideas app will enable users to submit and share ideas and insights, with voting. An app using which employees can submit an innovative idea in a selected category to be visible to all colleagues and leadership, ideas can be voted upon and a leader board of best idea contributors can be shared. This app can also be a route to file patent ideas by anyone in an organization.
 
 [[/Images/ArchitectureDiagram.png|Solution Overview]]
