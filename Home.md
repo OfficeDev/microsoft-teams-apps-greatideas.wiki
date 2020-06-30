@@ -24,7 +24,9 @@ The app workflow is described below:
 5. Configure the tab in a Channel filtered based on tags to look for any ideas that are based on the topics or areas of expertise relevant to your team
 
 
-[Mockups Placeholder]
+[[/Images/All_Ideas.png|All Ideas]]
+[[/Images/Curator_Tab.png|Curator tab]]
+[[/Images/Digest_preferences.png|Digest preferences]]
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-greatideas/wiki/Solution-Overview)
 
