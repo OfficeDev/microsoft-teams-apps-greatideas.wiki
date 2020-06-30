@@ -1,8 +1,8 @@
-## Greast Ideas App Template
+## Great Ideas App Template
 
-Most enterprise run innovation contests from time to time generally or on specific topics/themes to crowdsource new, unique ideas from their employees. Great Ideas app is a result of this trend. While innovation contests are run only for a specific period, this app is meant to enable enterprise employees to route their best ideas from anywhere, at any time to rightly qualified, designated personnel in the company ñ thereby kicking off a culture of round the year innovation. This app template is for employees, team leaders and organizational leaders who believe in democratizing idea generation.
+Most enterprise run innovation contests from time to time generally or on specific topics/themes to crowdsource new, unique ideas from their employees. Great Ideas app is a result of this trend. While innovation contests are run only for a specific period, this app is meant to enable enterprise employees to route their best ideas from anywhere, at any time to rightly qualified, designated personnel in the company ‚Äì thereby kicking off a culture of round the year innovation. This app template is for employees, team leaders and organizational leaders who believe in democratizing idea generation.
 
-Great Ideas app is an ìinnovation challengeî system that lets employees submit and share ideas and insights, with voting right within Microsoft Teams. Employees can submit an innovative idea in a selected category to be visible to all colleagues and leadership, ideas can be voted upon and a leader board of best idea contributors can be shared. 
+Great Ideas app is an ‚Äúinnovation challenge‚Äù system that lets employees submit and share ideas and insights, with voting right within Microsoft Teams. Employees can submit an innovative idea in a selected category to be visible to all colleagues and leadership, ideas can be voted upon and a leader board of best idea contributors can be shared. 
 
 ## Key features
 
