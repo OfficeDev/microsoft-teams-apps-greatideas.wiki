@@ -19,14 +19,14 @@ To begin, you will need:
  	- Name your application - if you are following the template for a default deployment, we recommend "Great Ideas".
  	- Select the Supported account type as Accounts in any organizational directory.
 
-		[[/Images/RegistrationPage.png|Registration page]]
+		[[/Images/RegistrationPage.PNG|Registration page]]
 	
  - Click Register.
  - Once it is created, Azure displays the Overview page for the app.
 	- Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
 	- Also record the Directory (tenant) ID value. You will also use this to register this application with your bot.
 
-		[[/Images/OverviewPage.png|Overview page]]
+		[[/Images/OverviewPage.PNG|Overview page]]
 
  - In the navigation pane, click Certificates & secrets to create a secret for your application.
  - Under Client secrets, click New client secret.
@@ -40,19 +40,19 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 	- Click on Add a platform and select web.
 
-		[[/Images/Add_Platform.png|Add Platform]]
+		[[/Images/Add_Platform.PNG|Add Platform]]
 
 	- Set redirect URL: https://{Appname}.azurefd.net/signin-simple-end
 	-  Click on configure.
 
 		 
-		 [[/Images/Configure.png|Configure app]]
+		 [[/Images/Configure.PNG|Configure app]]
 
 - On same page select Access tokens and ID tokens in implict grant.
 - Supported account type : Accounts in any organizational directory (Any Azure AD directory - Multitenant)
 
 	
-	[[/Images/Authentication.png|App authentication]]
+	[[/Images/Authentication.PNG|App authentication]]
 	
 - Click Save.
 
@@ -61,20 +61,19 @@ You now have an application registered in Microsoft Azure Active Directory.
 	- For Example: api://submitanidea.azurefd.net/edd461da-0c12-45cf-87ee-e1f97a49394b
 
 		
-		[[/Images/Expose_API.png|Expose API]]
+		[[/Images/Expose_API.PNG|Expose API]]
 
 	- Add scope: 
 		- Scope name : access_as_user
 		- Who can consent? : Admins and users
-
-		![Add Scope](/wiki/images/access_as_user.png)
+[[/Images/access_as_user.PNG|Add Scope]]
 
 	- Add client application:
 		- Client id 1 (use as is): 5e3ce6c0-2b1f-4285-8d4b-75ee78787346
 		- client id 2 (use as is): 1fec8e78-bce4-4aaf-ab1b-5451cc387264
 
 		
-		[[/Images/Client_Application.png|Client Application]]
+		[[/Images/Client_Application.PNG|Client Application]]
 
 - In the navigation pane, click API permissions to open the API permissions panel. It is a best practice to explicitly set the API permissions for the app.
 	- Click Add a permission to show the Request API permissions pane.
@@ -139,7 +138,7 @@ Create Teams app package:
 7. In the "validDomains" section, replace the <appDomain> with your bot App Service's domain. This will be [BaseResourceName].azurefd.net. For example if you chose "submitanidea" as the base name, change the placeholder to submitanidea.azurefd.net.
 
 	![manifest](/wiki/images/manifest.png)
-	[[/Images/manifest.png|App manifest]]
+	[[/Images/manifest.PNG|App manifest]]
 
 9. Create a ZIP package with the manifest.json, color.png, and outline.png. The two image files are the icons for your app in Teams.
 	- Name this package submitanidea-enduser.zip.
