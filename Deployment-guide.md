@@ -57,7 +57,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 - In the navigation pane, click Expose an API to add Application Id URL and Scopes.
 	- Application Id Url : api://{Appname}.azurefd.net/{ClientId}
-	- For Example: api://submitanidea.azurefd.net/edd461da-0c12-45cf-87ee-e1f97a49394b
+	- For Example: api://greatideas.azurefd.net/edd461da-0c12-45cf-87ee-e1f97a49394b
 
 		
 		[[/Images/Expose_API.PNG|Expose API]]
@@ -100,7 +100,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 	 - Azure storage account
 
  5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
-	 - The app service name [Base Resource Name] must be available. For example, if you select Great Ideas as the base name, the name Submitanidea must be available (not taken); otherwise, the deployment will fail with a Conflict error.
+	 - The app service name [Base Resource Name] must be available. For example, if you select Great Ideas as the base name, the name GreatIdeas must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 	 - Remember the base resource name that you selected. We will need it later.
 
  6. Fill in the various IDs in the template:
@@ -132,23 +132,23 @@ Create Teams app package:
     - developer.termsOfUseUrl
 3. Manifest Id which is placed just below 'Version' needs to be same as one used while deployment.
 4. Replace <botId> placeholder to your Azure Active Directory application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
-5. Replace all <appDomain> placeholders to AzureFD url created during deployment. (e.g. https://submitanidea.azurefd.net)
+5. Replace all <appDomain> placeholders to AzureFD url created during deployment. (e.g. https://greatideas.azurefd.net)
 6. Replace <ApplicationIdURI> with application Id url created in expose an API page in step 1.
-7. In the "validDomains" section, replace the <appDomain> with your bot App Service's domain. This will be [BaseResourceName].azurefd.net. For example if you chose "submitanidea" as the base name, change the placeholder to submitanidea.azurefd.net.
+7. In the "validDomains" section, replace the <appDomain> with your bot App Service's domain. This will be [BaseResourceName].azurefd.net. For example if you chose "greatideas" as the base name, change the placeholder to greatideas.azurefd.net.
 
 	![manifest](/wiki/images/manifest.png)
 	[[/Images/manifest.PNG|App manifest]]
 
 9. Create a ZIP package with the manifest.json, color.png, and outline.png. The two image files are the icons for your app in Teams.
-	- Name this package submitanidea-enduser.zip.
+	- Name this package greatideas-enduser.zip.
 	- Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.
 
-Repeat the steps above but with the file `Manifest\manifest_curator.json` (Important note: Before following point 9 delete manifest.json and rename manifest_curator.json to manifest.json). Name the resulting package `submitanidea-curator.zip`, so you know that this is the app for curator.
+Repeat the steps above but with the file `Manifest\manifest_curator.json` (Important note: Before following point 9 delete manifest.json and rename manifest_curator.json to manifest.json). Name the resulting package `greatideas-curator.zip`, so you know that this is the app for curator.
 
 **Step 4: Run the apps in Microsoft Teams**
 1. If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)
 2. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
-3. Install the end-user app (the submitanidea-enduser.zip package) to your users.
+3. Install the end-user app (the greatideas-enduser.zip package) to your users.
  
 # Troubleshooting
 Please see our [Troubleshooting](https://github.com/OfficeDev/microsoft-teams-apps-greatideas/wiki/Troubleshooting) page.
