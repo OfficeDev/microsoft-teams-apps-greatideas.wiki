@@ -107,9 +107,8 @@ You now have an application registered in Microsoft Azure Active Directory.
 
     a. **Bot client ID**: The application (client) ID of the Microsoft Teams bot app.
     b. **Bot client secret**: The client secret of the Microsoft Teams bot app.
-	c. **App Display Name**: Name of bot used throughout application.
-	d. **Manifest Id**: This needs to be same as manifest Id provided in manifest.json file inside Manifest folder.
-    e. **Tenant ID**: The tenant ID above.
+    c. **App Display Name**: Name of bot used throughout application.
+    d. **Tenant ID**: The tenant ID above.
     
 	Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
@@ -136,7 +135,6 @@ Create Teams app package:
 6. Replace <ApplicationIdURI> with application Id url created in expose an API page in step 1.
 7. In the "validDomains" section, replace the <appDomain> with your bot App Service's domain. This will be [BaseResourceName].azurefd.net. For example if you chose "greatideas" as the base name, change the placeholder to greatideas.azurefd.net.
 
-	![manifest](/wiki/images/manifest.png)
 	[[/Images/manifest.PNG|App manifest]]
 
 9. Create a ZIP package with the manifest.json, color.png, and outline.png. The two image files are the icons for your app in Teams.
