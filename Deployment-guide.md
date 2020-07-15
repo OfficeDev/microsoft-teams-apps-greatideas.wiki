@@ -10,7 +10,7 @@ To begin, you will need:
  - Azure search service
  - A copy of Great Ideas app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-greatideas)
  
-**Step 1: Register Azure Active Directory applications**
+## Step 1: Register Azure Active Directory applications
  - Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click Switch directory to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)
  - Open the App registrations panel.
  - In the App registrations panel, click New registration.
@@ -47,7 +47,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 		 
 		 [[/Images/Configure.PNG|Configure app]]
 
-- On same page select Access tokens and ID tokens in implict grant.
+- On same page select Access tokens and ID tokens in implicit grant.
 - Supported account type : Accounts in any organizational directory (Any Azure AD directory - Multitenant)
 
 	
@@ -83,7 +83,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 		- User.Read
 	- Click on 'Grant admin consent' button
 
-**Step 2: Deploy to your Azure subscription**
+## Step 2: Deploy to your Azure subscription
 
  1. Click on the "Deploy to Azure" button below.
 
@@ -105,10 +105,11 @@ You now have an application registered in Microsoft Azure Active Directory.
 
  6. Fill in the various IDs in the template:
 
-    a. **Bot client ID**: The application (client) ID of the Microsoft Teams bot app.
-    b. **Bot client secret**: The client secret of the Microsoft Teams bot app.
-    c. **App Display Name**: Name of bot used throughout application.
-    d. **Tenant ID**: The tenant ID above.
+    -  **Bot client ID**: The application (client) ID of the Microsoft Teams bot app.
+    -  **Bot client secret**: The client secret of the Microsoft Teams bot app.
+    -  **App Display Name**: Name of bot used throughout application.
+    -  **Tenant ID**: The tenant ID where the app will be installed (if you have the same tenant id used in Azure subscription, then keep the default value as is).
+    - **Team Link**: This is the curator team link where the idea curators manages the category and handles idea approvals. Go to the team name and click More options (...) > Get link to team. Click Copy.
     
 	Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
@@ -120,7 +121,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 - BotId - This is the Microsoft Application ID for the app.
 - AppDomain - This is the base domain for the app.
 
-**Step 3: Create the Teams app packages**
+## Step 3: Create the Teams app packages
 
 Create Teams app package:
 1. Open the Manifest\manifest.json file in a text editor.
@@ -130,9 +131,9 @@ Create Teams app package:
     - developer.privacyUrl
     - developer.termsOfUseUrl
 3. Manifest Id which is placed just below 'Version' needs to be same as one used while deployment.
-4. Replace <botId> placeholder to your Azure Active Directory application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
-5. Replace all <appDomain> placeholders to AzureFD url created during deployment. (e.g. https://greatideas.azurefd.net)
-6. Replace <ApplicationIdURI> with application Id url created in expose an API page in step 1.
+4. Replace `<botId>` placeholder to your Azure Active Directory application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
+5. Replace all <appDomain> placeholders to AzureFD URL created during deployment. (e.g. https://greatideas.azurefd.net)
+6. Replace <ApplicationIdURI> with application Id URL created in expose an API page in step 1.
 7. In the "validDomains" section, replace the <appDomain> with your bot App Service's domain. This will be [BaseResourceName].azurefd.net. For example if you chose "greatideas" as the base name, change the placeholder to greatideas.azurefd.net.
 
 	[[/Images/manifest.PNG|App manifest]]
@@ -143,10 +144,11 @@ Create Teams app package:
 
 Repeat the steps above but with the file `Manifest\manifest_curator.json` (Important note: Before following point 9 delete manifest.json and rename manifest_curator.json to manifest.json). Name the resulting package `greatideas-curator.zip`, so you know that this is the app for curator.
 
-**Step 4: Run the apps in Microsoft Teams**
+## Step 4: Run the apps in Microsoft Teams
 1. If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)
 2. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
 3. Install the end-user app (the greatideas-enduser.zip package) to your users.
+4. Install the curator app (`greatideas-curator.zip`) in Teams where all curators are added.
  
 # Troubleshooting
 Please see our [Troubleshooting](https://github.com/OfficeDev/microsoft-teams-apps-greatideas/wiki/Troubleshooting) page.
