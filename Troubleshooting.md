@@ -1,16 +1,16 @@
 
 
-### Generic possible issues
+## Generic possible issues
 
-**1. Bot returns 'You are not authorized to access this Bot. Please contact administrator.'**
+### 1. Bot returns 'You are not authorized to access this Bot. Please contact administrator.'**
 - Please verify account you are using in Microsoft Teams is of same tenant.
 - Check whether tenant ID mentioned in application settings section of configuration menu for bot app service matches Microsoft Teams account tenant. Ref: [https://docs.microsoft.com/en-us/azure/app-service/configure-common](https://docs.microsoft.com/en-us/azure/app-service/configure-common)
 
 ![Checking application settings in app service](https://docs.microsoft.com/en-us/azure/app-service/media/configure-common/open-ui.png)
 
   
-### Problems while deploying to Azure
-**1. Error when attempting to reuse a Microsoft Azure Active Directory application ID for the bot registration**
+## Problems while deploying to Azure
+### 1. Error when attempting to reuse a Microsoft Azure Active Directory application ID for the bot registration**
 
 Bot is not valid. Errors: MsaAppId is already in use.
 - Creating the resource of type Microsoft.BotService/botServices failed with status "BadRequest"
@@ -21,10 +21,28 @@ This happens when the Microsoft Azure application ID entered during the setup of
 
 Either register a new Microsoft Azure Active Directory application or delete the bot registration that is currently using the attempted Microsoft Azure application ID.
 
+### 2. ARM deployment failure 
 
-### Problems while customizing bot
+```
+{"code":"DeploymentFailed","message":"At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/DeployOperations for usage details.","details":[{"code":"Conflict","message":"{\r\n \"status\": \"Failed\",\r\n \"error\": {\r\n \"code\": \"ResourceDeploymentFailure\",\r\n \"message\": \"The resource operation completed with terminal provisioning state 'Failed'.\"\r\n }\r\n}"}]}
+```
+This could happen due to failure in KUDU deployment to your app services because of time out or npm installation failure. 
 
-**1. Client app packages restoration failure for first build**
+**Fix:**
+
+1. In the deployment overview page, check if the failed state column is for Type 'Microsoft.Web/sites/sourcecontrols'. 
+2. Click on the Resource with same name but Type as 'Microsoft.Web/sites' (this would your Azure app service)
+
+[[/Images/ArmDeploymentFailure.png|Azure app service source control deployment failure overview]]
+
+3. On left menu blade, under Deployment > click on Deployment center 
+4. Check the 'Status' column and if marked as 'Failed', then on the top menu, click on 'Sync'
+5. Wait until KUDU deployment sync the latest changes and redeploy the service (will take around 10-15 minutes)
+
+[[/Images/SyncAppService.png | Sync app service deployment center]]
+
+## Problems while customizing bot
+### 1. Client app packages restoration failure for first build**
 
 Once repository is cloned and you try to build the solution in Visual Studio, build fails due to multiple NPM packages fails to install.
 
