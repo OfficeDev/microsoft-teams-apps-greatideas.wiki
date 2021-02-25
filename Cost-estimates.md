@@ -1,6 +1,11 @@
 ## Assumptions
 The estimate below assumes:
 - Tenant has 1 team containing 100 users.
+- Administrator opts to create a custom domain name and obtain an SSL certificate for the site.
+    - When purchased through Azure, this is typically ~$12 for a domain name, and $75/year for the SSL certificate.
+    - If you choose to use Azure Front Door, that adds a monthly cost of $46 (for 2 routing rules + minimal bandwidth consumption).
+
+> The template defaults to using Azure Front Door, to reduce the cost of trying out and experimenting with the template, rather than requiring you to get a custom domain outright. For instance, you can run your instance for a few days, then turn off the services, and only pay for your actual Azure usage when the services were on.
 
 ## [](/wiki/Cost-estimate#estimated-load)Estimated load
 **Data storage:** Up to 1 GB usage of azure table storage.
